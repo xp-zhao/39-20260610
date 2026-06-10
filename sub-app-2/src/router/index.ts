@@ -1,6 +1,9 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
 import { qiankunWindow } from 'vite-plugin-qiankun/dist/helper'
+import { getSubAppConfig } from 'shared'
 import Home from '../views/Home.vue'
+
+const { activeRule } = getSubAppConfig('sub-app-2')
 
 const routes: RouteRecordRaw[] = [
   {
@@ -15,8 +18,7 @@ const routes: RouteRecordRaw[] = [
   }
 ]
 
-// 根据是否在 qiankun 中运行，设置不同的 base
-const base = qiankunWindow.__POWERED_BY_QIANKUN__ ? '/app2/' : '/'
+const base = qiankunWindow.__POWERED_BY_QIANKUN__ ? `${activeRule}/` : '/'
 
 const router = createRouter({
   history: createWebHistory(base),

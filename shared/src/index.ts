@@ -1,0 +1,5 @@
+export { createSubAppBootstrap } from './sub-app-bootstrap'
+export { createSubAppGlobalState } from './sub-app-global-state'
+export type { GlobalState } from './sub-app-global-state'
+export { appRegistry, getSubAppConfig, getMainAppConfig } from './apps-registry'
+export type { AppRegistryItem, AppRegistry } from './apps-registry'

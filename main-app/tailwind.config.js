@@ -1,12 +1,11 @@
+import baseConfig from '../configs/tailwind.base.js'
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{vue,js,ts,jsx,tsx}",
-  ],
-  darkMode: 'class',
+  ...baseConfig,
   theme: {
     extend: {
+      ...baseConfig.theme.extend,
       colors: {
         primary: {
           50: '#f0fdf4',
@@ -21,25 +20,6 @@ export default {
           900: '#14532d',
         },
       },
-      animation: {
-        'gradient': 'gradient 8s ease infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        gradient: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-      },
-      backgroundSize: {
-        '300%': '300%',
-      },
     },
   },
-  plugins: [],
 }

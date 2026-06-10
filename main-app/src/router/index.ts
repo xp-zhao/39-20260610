@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
 import { defineComponent, h } from 'vue'
+import { appRegistry } from 'shared'
 import Home from '../views/Home.vue'
 
-// 空组件，用于子应用路由占位
 const EmptyComponent = defineComponent({
   render() {
     return h('div')
@@ -15,22 +15,11 @@ const routes: RouteRecordRaw[] = [
     name: 'Home',
     component: Home
   },
-  // 子应用路由占位 - qiankun 会根据 activeRule 自动加载
-  {
-    path: '/app1/:pathMatch(.*)*',
-    name: 'SubApp1',
+  ...appRegistry.subApps.map(({ name, activeRule }) => ({
+    path: `${activeRule}/:pathMatch(.*)*`,
+    name,
     component: EmptyComponent
-  },
-  {
-    path: '/app2/:pathMatch(.*)*',
-    name: 'SubApp2',
-    component: EmptyComponent
-  },
-  {
-    path: '/app3/:pathMatch(.*)*',
-    name: 'SubApp3',
-    component: EmptyComponent
-  }
+  }))
 ]
 
 const router = createRouter({
