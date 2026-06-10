@@ -1,22 +1,9 @@
 import { initGlobalState, MicroAppStateActions } from 'qiankun'
-import { reactive, ref } from 'vue'
+import { reactive } from 'vue'
+import type { GlobalState } from '@shared/utils'
+import { INITIAL_GLOBAL_STATE } from '@shared/utils'
 
-// 定义全局状态类型
-export interface GlobalState {
-  user: {
-    name: string
-    role: string
-  } | null
-  theme: 'light' | 'dark'
-  count: number
-}
-
-// 初始状态
-const initialState: GlobalState = {
-  user: null,
-  theme: 'light',
-  count: 0
-}
+const initialState: GlobalState = { ...INITIAL_GLOBAL_STATE }
 
 // 创建响应式状态（用于主应用内部使用）
 export const state = reactive<GlobalState>({ ...initialState })

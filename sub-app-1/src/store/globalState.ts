@@ -1,22 +1,9 @@
 import { reactive } from 'vue'
 import type { QiankunProps } from 'vite-plugin-qiankun/dist/helper'
+import type { GlobalState } from '@shared/utils'
+import { INITIAL_GLOBAL_STATE } from '@shared/utils'
 
-// 全局状态类型
-export interface GlobalState {
-  user: {
-    name: string
-    role: string
-  } | null
-  theme: 'light' | 'dark'
-  count: number
-}
-
-// 本地响应式状态
-export const state = reactive<GlobalState>({
-  user: null,
-  theme: 'light',
-  count: 0
-})
+export const state = reactive<GlobalState>({ ...INITIAL_GLOBAL_STATE })
 
 // 保存 qiankun props
 let qiankunProps: QiankunProps | null = null

@@ -3,21 +3,39 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
+    "packages/*",
     "main-app",
     "sub-app-1",
     "sub-app-2",
     "sub-app-3"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev:main\" \"npm run dev:sub1\" \"npm run dev:sub2\" \"npm run dev:sub3\"",
+    "dev": "node scripts/dev.mjs",
     "dev:main": "npm run dev --workspace=main-app",
     "dev:sub1": "npm run dev --workspace=sub-app-1",
     "dev:sub2": "npm run dev --workspace=sub-app-2",
     "dev:sub3": "npm run dev --workspace=sub-app-3",
+    "dev:prepare-ports": "node -e \"import('./scripts/port-utils.mjs').then(m => m.initRuntimePorts())\"",
     "build": "npm run build --workspaces",
+    "build:main": "npm run build --workspace=main-app",
+    "build:sub1": "npm run build --workspace=sub-app-1",
+    "build:sub2": "npm run build --workspace=sub-app-2",
+    "build:sub3": "npm run build --workspace=sub-app-3",
+    "preview": "npm run preview --workspace=main-app",
     "install:all": "npm install"
   },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
+  },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.18",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.4.2",
+    "vite": "^5.1.6",
+    "vue-tsc": "^2.0.6"
   }
 }

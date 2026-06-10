@@ -1,13 +1,17 @@
+import baseConfig from '../tailwind.config.base.mjs'
+
 /** @type {import('tailwindcss').Config} */
 export default {
+  ...baseConfig,
   content: [
     "./index.html",
     "./src/**/*.{vue,js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
+      ...baseConfig.theme.extend,
       colors: {
+        ...baseConfig.theme.extend.colors,
         app: {
           50: '#fef2f2',
           100: '#fee2e2',
@@ -21,17 +25,6 @@ export default {
           900: '#7f1d1d',
         },
       },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-5px)' },
-        },
-      },
     },
   },
-  plugins: [],
 }

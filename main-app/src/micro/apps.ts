@@ -1,8 +1,9 @@
 import type { RegistrableApp } from 'qiankun'
 import { getGlobalState } from '../store/globalState'
+import { getAppEntry, type AppName } from '@shared/utils'
 
 export interface MicroApp {
-  name: string
+  name: AppName
   entry: string
   container: string
   activeRule: string
@@ -12,19 +13,19 @@ export interface MicroApp {
 const apps: MicroApp[] = [
   {
     name: 'sub-app-1',
-    entry: 'http://localhost:8001/',
+    entry: getAppEntry('sub-app-1'),
     container: '#micro-container',
     activeRule: '/app1'
   },
   {
     name: 'sub-app-2',
-    entry: 'http://localhost:8002/',
+    entry: getAppEntry('sub-app-2'),
     container: '#micro-container',
     activeRule: '/app2'
   },
   {
     name: 'sub-app-3',
-    entry: 'http://localhost:8003/',
+    entry: getAppEntry('sub-app-3'),
     container: '#micro-container',
     activeRule: '/app3'
   }
