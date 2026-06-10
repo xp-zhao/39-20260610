@@ -1,0 +1,12 @@
+{
+  "mainApp": {
+    "name": "main-app",
+    "port": 8000,
+    "activeRule": "/"
+  },
+  "subApps": [
+    { "name": "sub-app-1", "port": 8001, "activeRule": "/app1" },
+    { "name": "sub-app-2", "port": 8002, "activeRule": "/app2" },
+    { "name": "sub-app-3", "port": 8003, "activeRule": "/app3" }
+  ]
+}

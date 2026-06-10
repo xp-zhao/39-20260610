@@ -2,14 +2,17 @@
   "name": "qiankun-vue3-demo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "workspaces": [
+    "shared",
     "main-app",
     "sub-app-1",
     "sub-app-2",
     "sub-app-3"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev:main\" \"npm run dev:sub1\" \"npm run dev:sub2\" \"npm run dev:sub3\"",
+    "check-ports": "node scripts/check-ports.mjs",
+    "dev": "npm run check-ports && concurrently \"npm run dev:main\" \"npm run dev:sub1\" \"npm run dev:sub2\" \"npm run dev:sub3\"",
     "dev:main": "npm run dev --workspace=main-app",
     "dev:sub1": "npm run dev --workspace=sub-app-1",
     "dev:sub2": "npm run dev --workspace=sub-app-2",
@@ -18,6 +21,14 @@
     "install:all": "npm install"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.18",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.4.2",
+    "vite": "^5.1.6",
+    "vite-plugin-qiankun": "^1.0.15",
+    "vue-tsc": "^2.0.6"
   }
 }
