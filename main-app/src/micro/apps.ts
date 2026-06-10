@@ -1,4 +1,5 @@
 import type { RegistrableApp } from 'qiankun'
+import { getDevEntry, type SubAppName } from '../../../shared/ports'
 import { getGlobalState } from '../store/globalState'
 
 export interface MicroApp {
@@ -9,26 +10,24 @@ export interface MicroApp {
   props?: Record<string, unknown>
 }
 
-const apps: MicroApp[] = [
-  {
-    name: 'sub-app-1',
-    entry: 'http://localhost:8001/',
-    container: '#micro-container',
-    activeRule: '/app1'
-  },
-  {
-    name: 'sub-app-2',
-    entry: 'http://localhost:8002/',
-    container: '#micro-container',
-    activeRule: '/app2'
-  },
-  {
-    name: 'sub-app-3',
-    entry: 'http://localhost:8003/',
-    container: '#micro-container',
-    activeRule: '/app3'
-  }
+interface MicroAppDef {
+  name: SubAppName
+  activeRule: string
+}
+
+// 子应用注册定义：entry 不再硬编码，统一从 shared/ports 计算
+const defs: MicroAppDef[] = [
+  { name: 'sub-app-1', activeRule: '/app1' },
+  { name: 'sub-app-2', activeRule: '/app2' },
+  { name: 'sub-app-3', activeRule: '/app3' },
 ]
+
+const apps: MicroApp[] = defs.map(({ name, activeRule }) => ({
+  name,
+  entry: getDevEntry(name),
+  container: '#micro-container',
+  activeRule,
+}))
 
 // 为每个子应用添加全局状态通信的 props
 export const getAppsWithProps = (): RegistrableApp<Record<string, unknown>>[] => {
