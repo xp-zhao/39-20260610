@@ -3,21 +3,37 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
+    "shared",
     "main-app",
     "sub-app-1",
     "sub-app-2",
     "sub-app-3"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev:main\" \"npm run dev:sub1\" \"npm run dev:sub2\" \"npm run dev:sub3\"",
+    "predev": "tsx scripts/dev-preflight.ts",
+    "dev": "concurrently -n main,sub1,sub2,sub3 -c green,red,blue,magenta \"npm run dev:main\" \"npm run dev:sub1\" \"npm run dev:sub2\" \"npm run dev:sub3\"",
     "dev:main": "npm run dev --workspace=main-app",
     "dev:sub1": "npm run dev --workspace=sub-app-1",
     "dev:sub2": "npm run dev --workspace=sub-app-2",
     "dev:sub3": "npm run dev --workspace=sub-app-3",
-    "build": "npm run build --workspaces",
+    "ports:check": "tsx scripts/dev-preflight.ts",
+    "build": "npm run build --workspaces --if-present",
+    "build:main": "npm run build --workspace=main-app",
+    "build:sub1": "npm run build --workspace=sub-app-1",
+    "build:sub2": "npm run build --workspace=sub-app-2",
+    "build:sub3": "npm run build --workspace=sub-app-3",
+    "preview": "concurrently -n main,sub1,sub2,sub3 -c green,red,blue,magenta \"npm run preview --workspace=main-app\" \"npm run preview --workspace=sub-app-1\" \"npm run preview --workspace=sub-app-2\" \"npm run preview --workspace=sub-app-3\"",
     "install:all": "npm install"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.18",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.7.1",
+    "typescript": "^5.4.2",
+    "vite": "^5.1.6",
+    "vue-tsc": "^2.0.6"
   }
 }

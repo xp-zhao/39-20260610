@@ -1,5 +1,5 @@
 import { initGlobalState, MicroAppStateActions } from 'qiankun'
-import { reactive, ref } from 'vue'
+import { reactive } from 'vue'
 
 // 定义全局状态类型
 export interface GlobalState {

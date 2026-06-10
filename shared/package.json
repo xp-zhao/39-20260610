@@ -1,0 +1,26 @@
+{
+  "name": "@summer/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsconfig.node.json": "./tsconfig.node.json",
+    "./postcss.config.js": "./postcss.config.js",
+    "./tailwind.preset.js": "./tailwind.preset.js",
+    "./vite.factory": "./vite.factory.ts",
+    "./sub-app": "./sub-app/index.ts",
+    "./sub-app/global-state": "./sub-app/global-state.ts",
+    "./sub-app/bootstrap": "./sub-app/bootstrap.ts",
+    "./sub-app/router": "./sub-app/router.ts"
+  },
+  "peerDependencies": {
+    "@vitejs/plugin-vue": "*",
+    "vite": "*",
+    "vite-plugin-qiankun": "*",
+    "vue": "*",
+    "vue-router": "*"
+  }
+}
