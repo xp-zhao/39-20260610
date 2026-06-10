@@ -1,16 +1,6 @@
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import { resolve } from 'path'
+import { createViteConfig } from '../config/vite.config.base'
 
-export default defineConfig({
-  plugins: [vue()],
-  resolve: {
-    alias: {
-      '@': resolve(__dirname, 'src')
-    }
-  },
-  server: {
-    port: 8000,
-    cors: true
-  }
+export default createViteConfig({
+  isMainApp: true,
+  appName: 'main-app'
 })
