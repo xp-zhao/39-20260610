@@ -2,6 +2,7 @@
   "name": "qiankun-vue3-demo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "workspaces": [
     "main-app",
     "sub-app-1",
@@ -15,9 +16,23 @@
     "dev:sub2": "npm run dev --workspace=sub-app-2",
     "dev:sub3": "npm run dev --workspace=sub-app-3",
     "build": "npm run build --workspaces",
-    "install:all": "npm install"
+    "build:main": "npm run build --workspace=main-app",
+    "build:sub1": "npm run build --workspace=sub-app-1",
+    "build:sub2": "npm run build --workspace=sub-app-2",
+    "build:sub3": "npm run build --workspace=sub-app-3"
+  },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.18",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.4.2",
+    "vite": "^5.1.6",
+    "vue-tsc": "^2.0.6"
   }
 }
